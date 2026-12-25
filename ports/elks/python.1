@@ -1,0 +1,44 @@
+.TH PYTHON 1
+.SH NAME
+python \- MicroPython for ELKS
+.SH SYNOPSIS
+.nf
+\fBpython\fR
+\fBpython\fR \fIfile\fR.py [\fIarg\fR ...]
+\fBpython\fR \fIfile\fR.mpy [\fIarg\fR ...]
+\fBpython \-c\fR \fIcode\fR [\fIarg\fR ...]
+.fi
+.SH DESCRIPTION
+\fBpython\fR is MicroPython 1.24, a small Python 3. Without arguments
+it starts the interactive prompt, with line editing, history and
+auto-indent; Ctrl-D leaves it. Otherwise it runs a file, or the
+\fIcode\fR given with \fB\-c\fR, with the arguments in \fBsys.argv\fR.
+.PP
+It needs a kernel built with CONFIG_EXEC_OS2=y, as it is a
+multi-segment (OS/2) program.
+.PP
+Included: integers of any size, floats, str, bytes, bytearray, array,
+struct, collections, sys, gc, open() and files, io, os, errno, math,
+json, re, random and time. Not included: socket, select, hashlib,
+asyncio and complex numbers.
+.PP
+\fBimport\fR finds modules in the script's directory and in
+\fI/lib/micropython\fR.
+.SH PRECOMPILING
+Compiling Python source is slow on an 8088: a 220-line module takes
+about a minute to import from .py at 4.77 MHz, and a second from .mpy.
+Precompile modules on another machine with \fBmpy-cross\fR from the
+port's source tree, with \fB\-msmall\-int\-bits=30\fR. When both
+module.py and module.mpy exist, the .py is used.
+.SH ENVIRONMENT
+.TP 12
+.B MPYHEAP
+The size of the Python heap in bytes, up to 60000. Without it, the
+largest that fits is used. Set it smaller (for example 20000) to leave
+memory for \fBos.system()\fR to run other programs.
+.SH BUGS
+Python calls nest only about 50 deep. Lists stop growing at 8192 items,
+and lengths over 65535 do not fit. Arithmetic on inf and nan does not
+follow IEEE rules. Times are UTC.
+.SH SEE ALSO
+https://github.com/sammothxc/micropython/tree/elks-port/ports/elks
