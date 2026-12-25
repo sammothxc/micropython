@@ -5,10 +5,13 @@ the Linux-like OS for 8086-class PCs.  It is based on MicroPython v1.24.1 and
 on the 16-bit core changes of [Py86](https://github.com/ARMoir/micropython/tree/tandypy-dos16-port),
 the MS-DOS port by ARMoir.
 
-    micropython              interactive REPL (Ctrl-D exits)
-    micropython script.py    run a file
-    micropython script.mpy   run a file precompiled with mpy-cross
-    micropython -c "code"    run a string
+    python                   interactive REPL (Ctrl-D exits)
+    python script.py         run a file
+    python script.mpy        run a file precompiled with mpy-cross
+    python -c "code"         run a string
+
+ept installs it as `/bin/python` (`ept install python`), with the man page
+`python.1`.
 
 Status: runs on a Compaq Portable (4.77 MHz 8088) and under QEMU.
 
@@ -47,7 +50,7 @@ All of these boot a copy of an ELKS disk image in QEMU (default
 - `tools/qemu-run.sh script.py` runs one script in `/root`, prints its output
   and exits with its exit status.  With `ICOUNT=1` QEMU's clock counts
   instructions, so timings are reproducible; code then takes roughly 30 to 35
-  times as long on a 4.77 MHz 8088.  `MPYHEAP` is passed on to micropython.
+  times as long on a 4.77 MHz 8088.  `MPYHEAP` is passed on to the interpreter.
 - `tools/run-tests.py` runs `tests/basics`, `tests/float`, `tests/io` and
   `tests/extmod` (or the test files given) on ELKS and with the host build,
   and compares the outputs.  780 of 798 tests give identical output.  The 18

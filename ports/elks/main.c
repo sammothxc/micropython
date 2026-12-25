@@ -73,7 +73,7 @@ static void heap_init(void) {
     if (setting != NULL && *setting != '\0') {
         unsigned long want = strtoul(setting, NULL, 10);
         if (want < HEAP_MIN || want > HEAP_MAX) {
-            die("micropython: MPYHEAP out of range");
+            die("python: MPYHEAP out of range");
         }
         size = (unsigned)want;
         heap = heap_alloc(size);
@@ -87,7 +87,7 @@ static void heap_init(void) {
         }
     }
     if (heap == NULL) {
-        die("micropython: not enough memory for the Python heap");
+        die("python: not enough memory for the Python heap");
     }
     gc_init(heap, heap + size);
 }
@@ -156,7 +156,7 @@ static int execute(const char *src, int is_file) {
 
 static void usage(void) {
     static const char text[] =
-        "usage: micropython [-c command | file.py | file.mpy] [arg ...]\n";
+        "usage: python [-c command | file.py | file.mpy] [arg ...]\n";
     write(2, text, sizeof(text) - 1);
 }
 
@@ -245,7 +245,7 @@ void gc_collect(void) {
 
 void nlr_jump_fail(void *val) {
     (void)val;
-    die("micropython: fatal: uncaught NLR");
+    die("python: fatal: uncaught NLR");
 }
 
 #ifndef NDEBUG
