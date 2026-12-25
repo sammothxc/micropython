@@ -227,7 +227,7 @@ Open items, roughly in order of importance.
   640 KB machine with the default heap.  If too little, consider a smaller
   default heap, or freeing memory before the shell runs.
 - Check that the ept package installs a build with these features as
-  `/bin/upython`.
+  `/bin/python` (`ept install -n python`).
 
 ### Known gaps
 
